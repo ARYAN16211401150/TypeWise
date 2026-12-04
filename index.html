@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeWise – Smart Typing Coach</title>
+  <meta name="description" content="TypeWise is a smart typing coach that gives real-time character feedback, speed and accuracy analytics, and personalised practice recommendations." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="TypeWise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Type<span>Wise</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="pages/practice.html" data-nav="practice">Practice</a>
+        <a href="pages/dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="pages/login.html" class="nav-login" data-auth-link>Login</a>
+        <a href="pages/register.html" class="btn btn-primary btn-sm" data-auth-cta>Get Started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal is-visible">
+          <p class="eyebrow"><span class="pulse-dot"></span> Smart typing coach for students</p>
+          <h1>Type Smarter.<br /><span class="text-gradient">Improve Faster.</span></h1>
+          <p class="hero-lede">
+            TypeWise checks every keystroke as you type, calculates your speed and accuracy in real time,
+            and turns your mistakes into a personal practice plan you can actually follow.
+          </p>
+
+          <div class="hero-actions">
+            <a href="pages/practice.html" class="btn btn-primary btn-lg">
+              Start Practicing
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+            <a href="pages/dashboard.html" class="btn btn-ghost btn-lg">View Dashboard</a>
+          </div>
+
+          <ul class="hero-points">
+            <li>Real-time character feedback</li>
+            <li>Error analytics by letter</li>
+            <li>Personalised coaching</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal is-visible">
+          <div class="mock-window card" aria-hidden="true">
+            <div class="mock-bar">
+              <span class="dot red"></span>
+              <span class="dot amber"></span>
+              <span class="dot green"></span>
+              <span class="mock-title">typewise — practice session</span>
+              <span class="mock-pill">LIVE</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-stats">
+                <div><span>WPM</span><strong>68</strong></div>
+                <div><span>Accuracy</span><strong>98%</strong></div>
+                <div><span>Streak</span><strong>142</strong></div>
+              </div>
+              <p class="mock-passage">
+                <span class="char correct">Small daily sessions build the </span><span class="char incorrect">memery</span><span class="char correct"> behind</span> <span class="char correct">fast, accurate typing. </span><span class="char caret">Focus</span> <span class="char">on rhythm, not</span> <span class="char">raw speed.</span>
+              </p>
+              <div class="mock-progress"><span style="width: 64%"></span></div>
+              <p class="mock-hint">green = correct · red = fix it · caret follows your position</p>
+            </div>
+          </div>
+
+          <div class="mock-float mock-float--a" aria-hidden="true">
+            <span class="float-icon green">✓</span>
+            <div><strong>98.4%</strong><span>accuracy this session</span></div>
+          </div>
+          <div class="mock-float mock-float--b" aria-hidden="true">
+            <span class="float-icon violet">↑</span>
+            <div><strong>+12 WPM</strong><span>vs. first attempt</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Built for real improvement</p>
+          <h2>Everything you need to type with confidence</h2>
+          <p>No gimmicks, no random quotes. Just measurable practice with the feedback that actually changes how you type.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h16M4 12h10M4 17h16"></path>
+              </svg>
+            </div>
+            <h3>Character-level feedback</h3>
+            <p>Every keystroke is compared to the passage instantly. Correct characters turn green, mistakes turn red, and the caret shows exactly where you are.</p>
+          </article>
+
+          <article class="feature-card card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 9v4l2.5 2.5M9 2h6"></path>
+              </svg>
+            </div>
+            <h3>Three timed modes</h3>
+            <p>Choose 30, 60 or 120 seconds. The clock only starts when you type your first character, so you are never caught off guard.</p>
+          </article>
+
+          <article class="feature-card card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path>
+              </svg>
+            </div>
+            <h3>Error analytics by letter</h3>
+            <p>Mistakes are grouped by the character you expected, ignoring punctuation. Uppercase and lowercase count as the same letter.</p>
+          </article>
+
+          <article class="feature-card card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"></path>
+              </svg>
+            </div>
+            <h3>Mistake-free streaks</h3>
+            <p>See how many clean characters you can chain together before a miss. A longer streak means calmer, more consistent fingers.</p>
+          </article>
+
+          <article class="feature-card card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17l6-6 4 4 7-8"></path>
+                <path d="M14 7h6v6"></path>
+              </svg>
+            </div>
+            <h3>Progress you can see</h3>
+            <p>A dashboard of real attempts: WPM and accuracy trends, your personal best, full history and the letters that keep tripping you up.</p>
+          </article>
+
+          <article class="feature-card card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>Your data stays yours</h3>
+            <p>This hackathon prototype keeps your profile and attempts in your own browser. Every account has its own separate history.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps from guesswork to measurable progress</h2>
+        </div>
+
+        <div class="steps">
+          <article class="step card reveal">
+            <span class="step-number">01</span>
+            <h3>Create your profile</h3>
+            <p>Register in seconds with your name and email. Your practice history is stored separately from every other account on the device.</p>
+          </article>
+          <article class="step card reveal">
+            <span class="step-number">02</span>
+            <h3>Take a timed test</h3>
+            <p>Pick 30, 60 or 120 seconds and type the passage. Watch WPM, accuracy, correct characters, errors and your streak update live.</p>
+          </article>
+          <article class="step card reveal">
+            <span class="step-number">03</span>
+            <h3>Read your analytics</h3>
+            <p>After each attempt you get the letters you missed most, a coach verdict and a dashboard that tracks how your speed and precision change.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="stats-band card reveal">
+          <div class="stat-cell">
+            <strong>3</strong>
+            <span>Timed test modes</span>
+          </div>
+          <div class="stat-cell">
+            <strong>6</strong>
+            <span>Live metrics per test</span>
+          </div>
+          <div class="stat-cell">
+            <strong>8</strong>
+            <span>Practice passages built in</span>
+          </div>
+          <div class="stat-cell">
+            <strong>100%</strong>
+            <span>Your own attempt data</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-band card reveal">
+          <div>
+            <h2>Ready to find your true typing speed?</h2>
+            <p>Take a 60-second test and get a complete breakdown of your speed, accuracy and the letters that deserve extra attention.</p>
+          </div>
+          <a href="pages/practice.html" class="btn btn-primary btn-lg">Start Practicing</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="TypeWise home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"></path>
+              </svg>
+            </span>
+            <span class="brand-text">Type<span>Wise</span></span>
+          </a>
+          <p>A smart typing coach that turns real keystroke data into measurable progress. Built for students, powered entirely by your own attempts.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Product</h3>
+          <a href="index.html">Home</a>
+          <a href="pages/practice.html">Practice</a>
+          <a href="pages/dashboard.html">Dashboard</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Account</h3>
+          <a href="pages/login.html">Login</a>
+          <a href="pages/register.html">Create account</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="pages/results.html">Latest results</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> TypeWise · College hackathon project</span>
+        <span>Built with HTML, CSS &amp; vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
