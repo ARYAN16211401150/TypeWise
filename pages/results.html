@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Results – TypeWise</title>
+  <meta name="description" content="See your typing speed, accuracy, longest mistake-free streak and most frequently mistyped letters." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body data-page="results">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="../index.html" aria-label="TypeWise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Type<span>Wise</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html" data-nav="home">Home</a>
+        <a href="practice.html" data-nav="practice">Practice</a>
+        <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="login.html" class="nav-login" data-auth-link>Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm" data-auth-cta>Get Started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-shell results-page" id="main">
+    <div id="resultsPage">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Attempt summary</p>
+          <h1 class="page-title">Your Results</h1>
+          <p class="page-sub" id="resMeta">Practice passage · 60s test</p>
+          <p class="results-meta"><span id="resDate">—</span></p>
+        </div>
+        <span class="badge badge-green" id="resBadge">Test complete</span>
+      </div>
+
+      <div class="card empty-state" id="resultsEmpty" hidden>
+        <h2>No attempt to show yet</h2>
+        <p>Your latest typing test will appear here as soon as you finish one. Results are saved to your account automatically.</p>
+        <a href="practice.html" class="btn btn-primary">Start a typing test</a>
+      </div>
+
+      <div id="resultsContent" hidden>
+        <section class="results-hero card" aria-label="Attempt score">
+          <div class="result-score">
+            <span class="result-label">Words per minute</span>
+            <strong class="result-big" id="resWpm">0</strong>
+            <span class="result-foot">correct keystrokes ÷ 5 ÷ elapsed minutes</span>
+          </div>
+
+          <div class="results-grid">
+            <div class="result-stat">
+              <span>Accuracy</span>
+              <strong id="resAccuracy">0%</strong>
+            </div>
+            <div class="result-stat">
+              <span>Correct chars</span>
+              <strong id="resCorrect" class="is-green">0</strong>
+            </div>
+            <div class="result-stat">
+              <span>Incorrect chars</span>
+              <strong id="resIncorrect" class="is-red">0</strong>
+            </div>
+            <div class="result-stat">
+              <span>Longest streak</span>
+              <strong id="resStreak">0</strong>
+            </div>
+            <div class="result-stat">
+              <span>Total duration</span>
+              <strong id="resDuration">0:00</strong>
+            </div>
+            <div class="result-stat">
+              <span>Test length</span>
+              <strong id="resLimit">60s</strong>
+            </div>
+          </div>
+        </section>
+
+        <div class="results-columns">
+          <section class="card panel">
+            <div class="panel-head">
+              <h2>Most mistyped letters</h2>
+              <span id="resErrorsNote">No letter errors</span>
+            </div>
+            <div class="mistake-list" id="resMistakes"></div>
+            <p class="mistake-note">
+              Spaces, punctuation and digits are ignored. Uppercase and lowercase count as the same letter.
+            </p>
+          </section>
+
+          <section class="card panel">
+            <div class="panel-head">
+              <h2>Coach feedback</h2>
+            </div>
+            <p class="feedback-verdict" id="resVerdict">Session complete.</p>
+            <p class="feedback-body" id="resFeedback"></p>
+            <ul class="tips" id="resTips"></ul>
+          </section>
+        </div>
+
+        <div class="actions-row results-actions">
+          <a href="practice.html" class="btn btn-primary">Practice Again</a>
+          <a href="dashboard.html" class="btn btn-ghost">View Analytics</a>
+          <a href="../index.html" class="btn btn-subtle">Return Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/analytics.js"></script>
+</body>
+</html>

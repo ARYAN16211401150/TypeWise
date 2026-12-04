@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics Dashboard – TypeWise</title>
+  <meta name="description" content="Track your typing speed, accuracy, longest streak and most mistyped letters with your personal TypeWise dashboard." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="../index.html" aria-label="TypeWise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Type<span>Wise</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html" data-nav="home">Home</a>
+        <a href="practice.html" data-nav="practice">Practice</a>
+        <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="login.html" class="nav-login" data-auth-link>Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm" data-auth-cta>Get Started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-shell dashboard-page" id="main">
+    <div id="dashboardPage">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow" id="dashDate">Today</p>
+          <h1 class="page-title">Welcome back, <span class="text-gradient" id="dashUserName">Student</span></h1>
+          <p class="page-sub">Your speed, precision and focus — built from your own saved attempts.</p>
+        </div>
+        <a href="practice.html" class="btn btn-primary">Start New Test</a>
+      </div>
+
+      <section class="overview-grid" aria-label="Overview statistics">
+        <article class="overview-card card">
+          <div class="overview-top">
+            <span class="overview-label">Average WPM</span>
+            <span class="overview-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path>
+              </svg>
+            </span>
+          </div>
+          <strong class="overview-value" id="overviewAvgWpm">0</strong>
+          <span class="overview-note" id="avgWpmNote">No completed tests yet</span>
+        </article>
+
+        <article class="overview-card card">
+          <div class="overview-top">
+            <span class="overview-label">Average accuracy</span>
+            <span class="overview-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"></path>
+              </svg>
+            </span>
+          </div>
+          <strong class="overview-value" id="overviewAvgAccuracy">0%</strong>
+          <span class="overview-note" id="avgAccuracyNote">Finish a test to unlock</span>
+        </article>
+
+        <article class="overview-card card">
+          <div class="overview-top">
+            <span class="overview-label">Best WPM</span>
+            <span class="overview-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"></path>
+              </svg>
+            </span>
+          </div>
+          <strong class="overview-value" id="overviewBestWpm">0</strong>
+          <span class="overview-note" id="bestWpmNote">Your personal record</span>
+        </article>
+
+        <article class="overview-card card">
+          <div class="overview-top">
+            <span class="overview-label">Total tests</span>
+            <span class="overview-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                <path d="M8 2v4M16 2v4M8 11h8M8 16h5"></path>
+              </svg>
+            </span>
+          </div>
+          <strong class="overview-value" id="overviewTotalTests">0</strong>
+          <span class="overview-note" id="totalTestsNote">Start your first session</span>
+        </article>
+      </section>
+
+      <div class="card empty-state" id="dashEmpty" hidden>
+        <h2>Your dashboard is waiting for its first attempt</h2>
+        <p>TypeWise never shows sample data. Finish a timed test and your real WPM, accuracy, streak, error letters and coaching recommendations will appear here.</p>
+        <a href="practice.html" class="btn btn-primary">Take your first test</a>
+      </div>
+
+      <section class="charts-section" id="chartsSection" aria-label="Progress charts">
+        <div class="charts-grid">
+          <article class="chart-card card">
+            <div class="panel-head">
+              <h2>WPM progression</h2>
+              <span>Last 15 attempts</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="wpmChart" aria-label="Typing speed progression chart" role="img"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-card card">
+            <div class="panel-head">
+              <h2>Accuracy progression</h2>
+              <span>Last 15 attempts</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="accuracyChart" aria-label="Typing accuracy progression chart" role="img"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <article class="chart-card card">
+          <div class="panel-head">
+            <h2>Frequently mistyped letters</h2>
+            <span>All saved attempts · punctuation ignored</span>
+          </div>
+          <div class="chart-box chart-box--wide">
+            <canvas id="errorChart" aria-label="Most frequently mistyped letters chart" role="img"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <div class="dash-lower" id="dashLower">
+        <section class="card panel" aria-label="Attempt history">
+          <div class="panel-head">
+            <h2>Attempt history</h2>
+            <span id="historyCount">0 attempts</span>
+          </div>
+          <div class="table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th scope="col">Attempt date</th>
+                  <th scope="col">WPM</th>
+                  <th scope="col">Accuracy</th>
+                  <th scope="col">Longest streak</th>
+                  <th scope="col">Test duration</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card panel" aria-label="Personalised recommendations">
+          <div class="panel-head">
+            <h2>Personalised recommendations</h2>
+          </div>
+          <div class="recommendation-list" id="recommendationList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

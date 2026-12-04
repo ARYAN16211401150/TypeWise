@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typing Practice – TypeWise</title>
+  <meta name="description" content="Take a timed typing test with real-time character feedback, live WPM, accuracy and streak tracking." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/practice.css" />
+</head>
+<body data-page="practice">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="../index.html" aria-label="TypeWise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Type<span>Wise</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html" data-nav="home">Home</a>
+        <a href="practice.html" data-nav="practice">Practice</a>
+        <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="login.html" class="nav-login" data-auth-link>Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm" data-auth-cta>Get Started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-shell practice-page" id="main">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Practice session</p>
+        <h1 class="page-title">Typing Practice</h1>
+        <p class="page-sub">Type the passage exactly as it appears. The timer starts with your first keystroke.</p>
+      </div>
+      <a href="dashboard.html" class="btn btn-ghost btn-sm">View Dashboard</a>
+    </div>
+
+    <div class="toolbar card">
+      <div class="toolbar-group">
+        <span class="toolbar-label">Duration</span>
+        <div class="segmented" id="durationPicker" role="group" aria-label="Test duration">
+          <button class="seg-btn" type="button" data-seconds="30" aria-pressed="false">30s</button>
+          <button class="seg-btn is-active" type="button" data-seconds="60" aria-pressed="true">60s</button>
+          <button class="seg-btn" type="button" data-seconds="120" aria-pressed="false">120s</button>
+        </div>
+      </div>
+
+      <div class="toolbar-group toolbar-right">
+        <button class="btn btn-ghost btn-sm" id="restartBtn" type="button">Restart</button>
+        <button class="btn btn-primary btn-sm" id="newPassageBtn" type="button">New passage</button>
+      </div>
+    </div>
+
+    <section class="typing-card card" id="typingCard" aria-label="Typing test">
+      <div class="typing-meta">
+        <span class="passage-title" id="passageTitle">Loading passage…</span>
+        <span class="typing-status" id="typingStatus">Ready</span>
+      </div>
+
+      <div class="passage-wrap">
+        <div class="passage" id="passage"></div>
+        <div class="focus-overlay" id="focusOverlay" role="button" tabindex="0" aria-label="Focus the typing area">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"></path>
+          </svg>
+          <strong>Click here or start typing</strong>
+          <span>The timer starts when you type the first character.</span>
+        </div>
+      </div>
+
+      <input
+        class="typing-input"
+        id="typingInput"
+        type="text"
+        inputmode="text"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="Typing input"
+      />
+
+      <div class="progress" role="progressbar" aria-label="Passage progress" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="typing-foot">
+        <span>Characters <strong id="progressText">0 / 0</strong></span>
+        <span class="kbd-hint"><kbd>Backspace</kbd> to correct · pasting disabled</span>
+      </div>
+    </section>
+
+    <section class="live-stats" aria-label="Live statistics">
+      <div class="live-stat">
+        <span class="live-label">WPM</span>
+        <strong class="live-value is-cyan" id="liveWpm">0</strong>
+        <span class="live-sub">words per minute</span>
+      </div>
+      <div class="live-stat">
+        <span class="live-label">Accuracy</span>
+        <strong class="live-value" id="liveAccuracy">100%</strong>
+        <span class="live-sub">correct / typed</span>
+      </div>
+      <div class="live-stat">
+        <span class="live-label">Correct</span>
+        <strong class="live-value is-green" id="liveCorrect">0</strong>
+        <span class="live-sub">keystrokes</span>
+      </div>
+      <div class="live-stat">
+        <span class="live-label">Incorrect</span>
+        <strong class="live-value is-red" id="liveIncorrect">0</strong>
+        <span class="live-sub">keystrokes</span>
+      </div>
+      <div class="live-stat">
+        <span class="live-label">Streak</span>
+        <strong class="live-value" id="liveStreak">0</strong>
+        <span class="live-sub">current clean run</span>
+      </div>
+      <div class="live-stat">
+        <span class="live-label">Time left</span>
+        <strong class="live-value" id="liveTime">1:00</strong>
+        <span class="live-sub">countdown</span>
+      </div>
+    </section>
+
+    <aside class="practice-tip card">
+      <span class="tip-icon" aria-hidden="true">✦</span>
+      <div>
+        <h2>Coach tip</h2>
+        <p>Accuracy first. If you feel yourself rushing, slow down for a few words — a corrected mistake always costs more time than a calm keystroke. Errors are recorded even after you fix them, so your analytics stay honest.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/typing.js"></script>
+</body>
+</html>
